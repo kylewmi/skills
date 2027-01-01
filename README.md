@@ -14,7 +14,7 @@
 
 将访谈、传记、研究资料或零散笔记整理成适合在 X 发布的中文人物故事，按需查找纪实配图。
 
-这里收录的是 v1.2 单文件原版，未附原文提到的 `references/style-cases.md`。
+保留 v1.2 原版 `SKILL.md`，补入 v1.1 原始包中的[风格案例库](./micro-biography/references/style-cases.md)。案例库收录四篇黄仁勋家族人物故事的写法分析和原帖链接。安装时请复制[整个技能目录](./micro-biography/)。
 
 ## [独立博学家 · polymath](./polymath/SKILL.md)
 
