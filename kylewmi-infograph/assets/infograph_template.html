@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>{{TITLE}}</title>
+<style>
+:root { --red: {{ACCENT}}; --tint: {{ACCENT_LIGHT}}; --ink: {{ACCENT_DARK}}; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 14px/1.5 "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+.infograph { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.header, .footer { flex: none; }
+.header h1 { line-height: 1.2; }
+.header .divider { background: var(--red); }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1 0 auto; }
+.module { border: 1px solid var(--ink); }
+.span-2, .mod-highlight, .mod-dark { grid-column: 1 / -1; }
+.module-title { border-left: 4px solid var(--red); padding-left: 9px; font-weight: 700; }
+.check-list { list-style: none; }
+.check-list li::before { content: "✓"; font-weight: 700; margin-right: 8px; }
+.step-item, .compare-row { display: flex; gap: 10px; }
+.step-item + .step-item, .compare-row + .compare-row { margin-top: 5px; }
+.step-num { flex: none; width: 21px; border-radius: 50%; text-align: center; }
+.compare-item { flex: 1; }
+.compare-item + .compare-item { border-left: 1px solid var(--red); padding-left: 10px; }
+.mod-highlight { background: var(--tint); border-color: var(--red); }
+.insight { font-size: 22px; font-weight: 700; text-align: center; }
+.mod-dark { background: var(--ink); color: white; }
+.mod-dark .module-title { color: white; }
+.info-table { width: 100%; border-collapse: collapse; text-align: left; }
+.info-table td, .info-table th { padding: 3px 8px; border-bottom: 1px solid var(--ink); }
+.footer { display: flex; align-items: center; gap: 12px; }
+.footer::before { content: ""; width: 28px; height: 2px; background: var(--red); }
+
+/* 强制三色方案 */
+body { background: #FFFFFF; color: #1A1A1A; }
+.module-title { color: #DC2626; }
+.check-list li::before { color: #DC2626; }
+.step-num { background: #DC2626; color: #FFFFFF; }
+.info-table th { background: #1A1A1A; color: #FFFFFF; }
+
+/* 固定画布高度 */
+.infograph {
+  width: 1080px;
+  min-height: 720px;
+  max-height: 720px;
+  overflow: hidden;
+  padding: 48px 56px 36px;
+  box-sizing: border-box;
+}
+
+/* 紧凑排版以适配 720px */
+.header { margin-bottom: 20px; }
+.header h1 { font-size: 42px; margin-bottom: 6px; }
+.header .subtitle { font-size: 18px; }
+.header .divider { height: 3px; margin-top: 14px; }
+.grid { gap: 14px; }
+.module { padding: 16px 18px; }
+.module-title { font-size: 15px; margin-bottom: 8px; }
+.check-list li { font-size: 14px; line-height: 1.5; margin-bottom: 3px; }
+.footer { margin-top: 16px; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="infograph">
+  <header class="header">
+    <h1>{{TITLE}}</h1>
+    <p class="subtitle">{{SUBTITLE}}</p>
+    <div class="divider"></div>
+  </header>
+  <div class="grid">
+    {{GRID_HTML}}
+  </div>
+  <footer class="footer">来源：{{SOURCE}}</footer>
+</main>
+</body>
+</html>
