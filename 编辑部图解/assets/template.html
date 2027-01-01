@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<!--
+  编辑部图解 template. The page grows with its content; render.sh measures the height.
+  Every component in use is shown once below with placeholder text. Delete what you don't need.
+  Section colour: style="--h:var(--h1);--t:var(--t1);--f:var(--f1)" on each .u (from palette.py).
+-->
+<style>
+@font-face{font-family:"WenKai";src:url("file://__SKILL__/assets/fonts/wk.ttf")}
+/*PALETTE*/:root{ --paper:#FFFFFF; --paper2:#F5F3EF; --rule:#E4E0D8; --ink:#1F1D1A; --mute:#6E685F; --h1:#087736; --t1:#D2EFD7; --f1:#EAF8EC; --h2:#3660AF; --t2:#DAE7FE; --f2:#EEF4FE; --h3:#A14028; --t3:#FEDED5; --f3:#FFF0EC; --h4:#0E7176; --t4:#C4F0F2; --f4:#E3F8F9; --h5:#895709; --t5:#FAE2C7; --f5:#FDF1E4; }/*END*/
+:root{
+  --serif:"Songti SC","EarlySummerSerif","Noto Serif SC","STSong",Georgia,serif;
+  --kai:"WenKai","Kaiti SC","STKaiti",var(--serif);
+  --sans:"Avenir Next","Helvetica Neue","PingFang SC",sans-serif;
+  --W:1200px; --M:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:25px;line-height:1.72;-webkit-font-smoothing:antialiased}
+.page{padding:44px var(--M) 40px}
+b,strong{font-weight:900}
+
+/* ── masthead: series line ── */
+.mast{display:flex;justify-content:space-between;font:500 22px/1 var(--sans);letter-spacing:.2em;color:var(--mute);
+  padding-bottom:18px;border-bottom:1.5px solid var(--ink)}
+/* ── title block ── */
+h1{font-size:76px;line-height:1.18;font-weight:900;letter-spacing:.01em;margin:40px 0 18px}
+.part{font:600 22px/1 var(--sans);letter-spacing:.22em;color:var(--h4);margin-bottom:22px}
+.lede{font-size:27px;line-height:1.7;max-width:1060px}
+.lede .map{color:var(--mute)}
+
+/* ── a unit = one argument ── */
+.u{border-top:4px solid var(--h);margin-top:60px;padding-top:30px}
+.kick{font:700 22px/1 var(--sans);letter-spacing:.22em;color:var(--h);margin-bottom:16px}
+.u h2{font-size:48px;line-height:1.22;font-weight:900;color:var(--h);margin-bottom:18px}
+.u p{margin-bottom:14px}
+.u p b{color:var(--ink);background:linear-gradient(transparent 56%,color-mix(in srgb,var(--h) 22%,transparent) 56%)}
+.hl{color:var(--h);font-weight:900}
+.u ul{list-style:none;margin:6px 0 4px}
+.u li{position:relative;padding-left:28px;margin-bottom:8px}
+.u li::before{content:"";position:absolute;left:4px;top:.62em;width:11px;height:11px;border-radius:50%;background:var(--h)}
+.take{font-family:var(--kai);font-size:30px;line-height:1.5;color:var(--h);margin-top:14px}
+
+/* layouts: .side = text column left, figures right (tall pages); .stack = full-width rows */
+.side{display:grid;grid-template-columns:400px 1fr;column-gap:44px}
+.side .txt{grid-column:1}.side .vis{grid-column:2;display:flex;flex-direction:column;gap:22px}
+.side.flip{grid-template-columns:1fr 400px}.side.flip .txt{grid-column:2;grid-row:1}.side.flip .vis{grid-column:1;grid-row:1}
+.side .wide{grid-column:1 / -1;margin-top:24px}           /* a row under both columns: panels, card rows */
+.cards.c2{grid-template-columns:repeat(2,1fr)}.cards.c4{grid-template-columns:repeat(4,1fr)}
+.stack .vis{display:flex;flex-direction:column;gap:22px;margin:16px 0 10px}
+
+/* ── figures ── */
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.figs.one{grid-template-columns:1fr}
+.fig{display:flex;flex-direction:column}
+.fig .box{background:var(--t);border-radius:10px;padding:22px 22px 16px;flex:1;display:flex;flex-direction:column}
+.figlab{font:600 22px/1 var(--sans);letter-spacing:.2em;color:var(--mute);margin-bottom:14px}
+.fig svg{width:100%;height:auto;display:block}
+.cap{font-family:var(--kai);font-size:23px;line-height:1.5;color:var(--mute);text-align:center;margin-top:12px}
+/* provenance tag: every figure and number says what kind of thing it is */
+.pv{display:inline-block;font:500 22px/1 var(--sans);letter-spacing:.04em;color:var(--mute);border:1px solid var(--rule);
+  border-radius:3px;padding:4px 8px 3px;margin-left:8px;vertical-align:2px;font-family:var(--serif)}
+/* svg text helpers */
+.st{font-family:var(--serif);font-size:22px;fill:var(--ink)}
+.sm{font-family:var(--serif);font-size:22px;fill:var(--mute)}
+.sb{font-family:var(--serif);font-size:24px;font-weight:700;fill:var(--ink)}
+.sk{font-family:var(--kai);font-size:22px;fill:var(--mute)}
+
+/* ── condensed panel (table) ── */
+.panel{background:var(--t);border-radius:10px;padding:22px 24px 24px}
+.panel .ph{font:600 22px/1 var(--sans);letter-spacing:.2em;color:var(--h);margin-bottom:10px}
+.panel table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:8px;border:1.5px solid var(--kb)}
+.panel td{padding:12px 18px;border-top:1px solid color-mix(in srgb,var(--h) 22%,transparent);vertical-align:top;line-height:1.5}
+.panel tr:first-child td{border-top:0}
+.panel td:first-child{font-weight:700;width:30%;padding-right:20px}
+/* knockout layer: tinted block → white cards inside it (the content sits on white) */
+.u{--kb:color-mix(in srgb,var(--h) 18%,transparent)}
+.ko{background:#fff;border:1.5px solid var(--kb);border-radius:8px;padding:16px 18px}
+.note{background:#fff;border:1.5px dashed color-mix(in srgb,var(--h) 45%,transparent);border-radius:8px;padding:14px 18px;line-height:1.5;margin-top:14px}
+.note b{color:var(--h)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.chips .cl{font:700 22px/1 var(--sans);letter-spacing:.16em;color:var(--h)}
+.chip{background:#fff;border:1.5px solid color-mix(in srgb,var(--h) 50%,transparent);border-radius:6px;padding:5px 12px;font-weight:700;line-height:1.3}
+/* idea cards (3 across), alternative to a table */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cards div{background:#fff;border:1.5px solid var(--kb);border-radius:8px;padding:16px 18px;line-height:1.45}
+.cards b{display:block;margin-bottom:6px}
+.cards span{color:var(--mute)}
+
+/* ── unit rows: put whole units side by side when each is compact (any mix of full-width and row units) ── */
+.row{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;align-items:stretch}
+.row.r3{grid-template-columns:repeat(3,1fr)}
+.row .u{display:flex;flex-direction:column}.row .u .take{margin-top:auto;padding-top:14px}
+/* ── 2×2 quadrant page (7:8 pair / series pages) ── */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.quad .u{margin-top:0;padding:26px 0 30px}
+.quad h2{font-size:42px}
+
+/* ── bottom line + footer ── */
+.bottom{border-top:1.5px solid var(--rule);margin-top:46px;padding-top:34px;text-align:center;font-size:31px;line-height:1.6}
+.bottom .next{color:var(--mute)}
+.foot{display:flex;justify-content:flex-end;align-items:flex-end;gap:40px;margin-top:20px;padding-top:12px;border-top:1px solid var(--rule)}
+.foot .src{font-size:20px;line-height:1.6;color:var(--mute);max-width:720px}
+.foot .sig{display:flex;align-items:center;gap:14px;flex-shrink:0}
+.foot .sig img{width:64px;height:64px;border-radius:50%}
+.foot .sig .h{font:700 30px/1.1 var(--sans)}
+.foot .sig .pg{font:500 20px/1.3 var(--sans);color:var(--mute);letter-spacing:.06em}
+</style></head>
+<body><div class="page">
+
+
+<h1>核心概念（英文原词）与作者的判断</h1>
+<div class="part">PART ONE · 本页讲什么</div>
+<p class="lede"><b>一句话交代来源和核心论点。</b>再用一两句补全背景。<span class="map">本页讲 A、B、C；下一页讲 D。</span></p>
+
+<!-- UNIT (side layout): kicker → claim headline → body with ONE bold thesis → bullets → takeaway | figures → panel -->
+<section class="u side" style="--h:var(--h1);--t:var(--t1);--f:var(--f1)">
+  <div class="txt">
+    <div class="kick">01 / 核心观点</div>
+    <h2>动词开头的<br>一句主张</h2>
+    <p>两三句交代问题。<b>加粗只给一句：这一节的论点。</b></p>
+    <ul><li>一条可执行要点</li><li>第二条要点</li></ul>
+    <p class="take">一句话记住这一节。</p>
+  </div>
+  <div class="vis">
+    <div class="figs">
+      <div class="fig"><div class="box">
+        <svg viewBox="0 0 300 200"><rect x="20" y="40" width="110" height="44" rx="4" fill="none" stroke="var(--ink)" stroke-width="2"/><text class="st" x="75" y="69" text-anchor="middle">之前</text>
+        <path d="M140 62 H170" stroke="var(--h)" stroke-width="3" marker-end="url(#ah)"/>
+        <rect x="175" y="40" width="110" height="44" rx="4" fill="var(--h)"/><text class="st" x="230" y="69" text-anchor="middle" style="fill:#fff">之后</text>
+        <text class="sk" x="150" y="150" text-anchor="middle">图里只放标签</text>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--h)"/></marker></defs></svg>
+      </div><p class="cap">原理视角</p></div>
+      <div class="fig"><div class="box">
+        <div class="ko"><b class="hl" style="font-size:40px">61%</b><br><span>数字 + 一句解释</span></div><div class="note"><b>规则：</b>白色便签放一句提示</div>
+      </div><p class="cap">数据或体验视角</p></div>
+    </div>
+    <div class="panel"><div class="ph">对照</div>
+      <table><tr><td>名词</td><td>一句解释</td></tr><tr><td>名词</td><td>一句解释</td></tr></table></div>
+  </div>
+</section>
+
+<!-- UNIT (stack layout): for wide figures or when the text column would be too narrow -->
+<section class="u stack" style="--h:var(--h2);--t:var(--t2);--f:var(--f2)">
+  <div class="kick">02 / 机制</div>
+  <h2>第二节主张</h2>
+  <p>正文。<b>论点句。</b></p>
+  <div class="vis"><div class="figs one"><div class="fig"><div class="box">
+    <svg viewBox="0 0 1000 120"><text class="st" x="20" y="70">宽图：流程 / 时间轴 / 对比条</text></svg></div>
+    <p class="cap">图注说清这是什么</p></div></div>
+    <div class="panel"><div class="ph">例子</div><div class="cards">
+      <div><b>例一</b><span>一句说明</span></div><div><b>例二</b><span>一句说明</span></div><div><b>例三</b><span>一句说明</span></div></div></div>
+  </div>
+  <p class="take">一句话记住这一节。</p>
+</section>
+
+<p class="bottom"><b>一句话总结全页。</b><span class="next">下一页：预告内容。</span></p>
+
+<div class="foot">
+  <div class="sig"><img src="me.jpg"><div><div class="h">@kylewmi</div></div></div>
+</div>
+
+</div>
+<script>
+// dead-space check: in every side-by-side arrangement, the shorter column must not leave a hole
+document.fonts.ready.then(()=>{
+  // measure natural heights: neutralise the bottom-pinned takeaway while measuring
+  const ms=document.createElement('style');ms.textContent='.row .u .take,.quad .u .take{margin-top:14px!important}.row,.quad{align-items:start!important}';document.head.appendChild(ms);
+  const gaps=[], H=e=>{const r=[...e.children].map(c=>c.getBoundingClientRect());return r.length?Math.max(...r.map(x=>x.bottom))-e.getBoundingClientRect().top:0};
+  document.querySelectorAll('.side').forEach(u=>{const t=u.querySelector(':scope>.txt'),v=u.querySelector(':scope>.vis');if(!t||!v)return;
+    const a=H(t),b=H(v),k=(u.querySelector('.kick')||{}).textContent||'?';if(Math.abs(a-b)>90)gaps.push(`${k.trim()}: text ${Math.round(a)} vs visual ${Math.round(b)} → hole ${Math.round(Math.abs(a-b))}px in the ${a<b?'text':'visual'} column`)});
+  document.querySelectorAll('.row,.quad').forEach(r=>{const us=[...r.children];for(let i=0;i+1<us.length;i+=(r.classList.contains('r3')?3:2)){
+    const row=us.slice(i,i+(r.classList.contains('r3')?3:2)).map(H);const d=Math.max(...row)-Math.min(...row);if(d>90)gaps.push(`row of units starting at #${i+1}: heights ${row.map(Math.round).join('/')} → hole ${Math.round(d)}px`)}});
+  document.body.setAttribute('data-gaps',gaps.join(' | ')||'none');
+  ms.remove();
+  document.body.setAttribute('data-h',Math.ceil(document.documentElement.scrollHeight));
+});
+</script>
+</body></html>
