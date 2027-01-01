@@ -9,3 +9,9 @@
 安装时请复制[整个技能目录](./kylewmi-infograph/)，按技能说明准备 Node.js、Playwright 和 Chromium。
 
 排版规则和调用示例沿用[原版说明](https://github.com/kylewmi/kylewmi-infograph/blob/10b72cc9728b689cd504149ee4b3e3ca4bf1d544/README.md)。本版修正了技能名称和资源路径，补齐了原仓库未附带的 [HTML 模板](./kylewmi-infograph/assets/infograph_template.html)与 [PNG 导出脚本](./kylewmi-infograph/assets/capture.js)。
+
+## [微型人物传记 · micro-biography v1.2](./micro-biography/SKILL.md)
+
+将访谈、传记、研究资料或零散笔记整理成适合在 X 发布的中文人物故事，按需查找纪实配图。
+
+这里收录的是 v1.2 单文件原版，未附原文提到的 `references/style-cases.md`。
